@@ -217,11 +217,21 @@ export const AdminDashboardPage: React.FC = () => {
             }}
           >
             <span className={`status-dot ${realtimeConnected ? 'online' : 'offline'}`} />
-            <div>
+            <div style={{ minWidth: 0, flex: 1 }}>
               <div className="mono" style={{ color: 'var(--text-primary)' }}>
                 {syncBackend === 'supabase' ? 'Supabase Realtime' : 'Local Realtime Sync'}
               </div>
-              <div className="mono" style={{ color: 'var(--text-muted)', fontSize: '0.68rem' }}>
+              <div
+                className="mono"
+                title={userEmail ?? ''}
+                style={{
+                  color: 'var(--text-muted)',
+                  fontSize: '0.68rem',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap',
+                }}
+              >
                 {userEmail}
               </div>
             </div>
@@ -249,18 +259,28 @@ export const AdminDashboardPage: React.FC = () => {
           </nav>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', paddingTop: '1.5rem', borderTop: '1px solid var(--border-subtle)' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', paddingTop: '1.5rem', borderTop: '1px solid var(--border-subtle)' }}>
           <Link to="/" className="btn btn-secondary btn-sm">
             <span>View Public Site</span>
             <ArrowUpRight size={14} />
           </Link>
-          <div style={{ display: 'flex', gap: '0.5rem' }}>
-            <button type="button" className="icon-btn" onClick={toggleTheme} style={{ flex: 1 }}>
-              {theme === 'light' ? <Moon size={14} /> : <Sun size={14} />}
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={toggleTheme}
+              style={{ whiteSpace: 'nowrap', paddingInline: '0.45rem' }}
+            >
+              {theme === 'light' ? <Moon size={13} /> : <Sun size={13} />}
               <span className="mono">{theme === 'light' ? 'Dark' : 'Light'}</span>
             </button>
-            <button type="button" className="icon-btn" onClick={() => signOut()} style={{ flex: 1 }}>
-              <LogOut size={14} />
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={() => signOut()}
+              style={{ whiteSpace: 'nowrap', paddingInline: '0.45rem' }}
+            >
+              <LogOut size={13} />
               <span className="mono">Sign Out</span>
             </button>
           </div>
