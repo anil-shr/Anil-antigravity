@@ -1,0 +1,153 @@
+/* ==========================================================================
+   SWISS-EDITORIAL DESIGN TOKENS — ANIL SHRESTHA
+   Zero FOUC: [data-theme] is initialized synchronously in index.html <head>
+   ========================================================================== */
+
+:root,
+:root[data-theme="light"] {
+  --bg-main: #F7F7F4;
+  --surface-primary: #FFFFFF;
+  --surface-secondary: #F0F1ED;
+  --text-primary: #191B19;
+  --text-secondary: #686D68;
+  --text-muted: #929790;
+  --border-subtle: #E4E6E0;
+  --accent-primary: #A94335;
+  --accent-hover: #87372D;
+  --status-success: #287A51;
+  --status-error: #C4473D;
+}
+
+:root[data-theme="dark"] {
+  --bg-main: #111311;
+  --surface-primary: #191C19;
+  --surface-secondary: #202420;
+  --text-primary: #F2F3EF;
+  --text-secondary: #B0B5AE;
+  --text-muted: #858B84;
+  --border-subtle: #303630;
+  --accent-primary: #D17B6B;
+  --accent-hover: #E39484;
+  --status-success: #65BC8B;
+  --status-error: #E4756A;
+}
+
+:root {
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --text-hero: clamp(2.6rem, 6vw, 5.75rem);
+  --text-page: clamp(2.25rem, 4.5vw, 4.5rem);
+  --text-section: clamp(1.8rem, 3.2vw, 3.25rem);
+  --text-project: clamp(1.4rem, 2.2vw, 2.25rem);
+  --text-body: clamp(0.95rem, 1.05vw, 1.125rem);
+  --text-mono-sm: 0.75rem;
+  --text-mono-md: 0.8125rem;
+
+  --container-max: 1360px;
+  --gutter: clamp(1.25rem, 3.5vw, 3.5rem);
+  --section-space: clamp(4.5rem, 8vw, 8.5rem);
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+img,
+picture,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background-color: var(--accent-primary);
+  color: #FFFFFF;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+  max-width: 65ch;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-sm);
+  letter-spacing: 0.04em;
+}
+
+.mono-md {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-md);
+  letter-spacing: 0.02em;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
